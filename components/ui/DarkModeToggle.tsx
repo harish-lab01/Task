@@ -10,9 +10,23 @@ export default function DarkModeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle dark mode"
-      className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
+      className="btn-ripple relative flex items-center gap-1.5 px-1 py-1 rounded-full focus:outline-none"
     >
-      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+      <div
+        className={`toggle-pill border ${
+          isDark
+            ? 'bg-brand-primary border-brand-primary/50'
+            : 'bg-gray-200 border-gray-300'
+        }`}
+      >
+        <div className={`toggle-thumb shadow-sm ${isDark ? 'active' : ''}`}>
+          {isDark ? (
+            <Moon size={12} className="text-brand-primary" />
+          ) : (
+            <Sun size={12} className="text-amber-500" />
+          )}
+        </div>
+      </div>
     </button>
   );
 }

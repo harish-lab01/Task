@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { Send, CheckCircle } from 'lucide-react';
+import { Send, CheckCircle, MapPin, Mail, Phone, GitFork, AtSign, Link, Globe } from 'lucide-react';
 
 interface FormData {
   name: string;
@@ -19,41 +19,33 @@ function validateEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+const socialLinks = [
+  { label: 'GitHub', href: '#', icon: GitFork },
+  { label: 'Twitter', href: '#', icon: AtSign },
+  { label: 'LinkedIn', href: '#', icon: Link },
+  { label: 'Instagram', href: '#', icon: Globe },
+];
+
 export default function ContactSection() {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState<FormData>({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
   const validate = (): FormErrors => {
     const newErrors: FormErrors = {};
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required.';
-    }
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required.';
-    } else if (!validateEmail(formData.email)) {
-      newErrors.email = 'Please enter a valid email address.';
-    }
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required.';
-    } else if (formData.message.trim().length < 10) {
-      newErrors.message = 'Message must be at least 10 characters.';
-    }
+    if (!formData.name.trim()) newErrors.name = 'Name is required.';
+    if (!formData.email.trim()) newErrors.email = 'Email is required.';
+    else if (!validateEmail(formData.email)) newErrors.email = 'Please enter a valid email address.';
+    if (!formData.message.trim()) newErrors.message = 'Message is required.';
+    else if (formData.message.trim().length < 10) newErrors.message = 'Message must be at least 10 characters.';
     return newErrors;
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
+    if (Object.keys(validationErrors).length > 0) { setErrors(validationErrors); return; }
     setErrors({});
     setSubmitting(true);
     setTimeout(() => {
@@ -63,41 +55,95 @@ export default function ContactSection() {
     }, 1000);
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name as keyof FormErrors]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
+    if (errors[name as keyof FormErrors]) setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
   return (
     <section
       id="contact"
-      className="py-24 bg-gray-50 dark:bg-gray-900 relative overflow-hidden"
+      className="py-28 bg-light-bg dark:bg-dark-bg relative overflow-hidden"
     >
-      {/* Background decorative blobs */}
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-indigo-200 dark:bg-indigo-900/20 opacity-40 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-pink-200 dark:bg-pink-900/20 opacity-40 blur-3xl pointer-events-none" />
+      {/* Background glow */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(108,58,232,0.08) 0%, transparent 70%)' }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Let&apos;s Work Together
-          </h2>
-          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-            Have a project in mind? We&apos;d love to hear about it.
-          </p>
+        {/* Section label */}
+        <div className="text-center mb-4">
+          <span className="text-xs font-heading font-semibold tracking-[0.25em] uppercase text-brand-primary">
+            Contact Us
+          </span>
         </div>
 
-        <div className="max-w-2xl mx-auto">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 sm:p-10 bg-gradient-to-br from-white to-indigo-50 dark:from-gray-800 dark:to-indigo-950/30">
+        {/* Two-column layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mt-8">
+
+          {/* Left col — info */}
+          <div>
+            <h2
+              className="font-heading font-extrabold dark:text-white text-gray-900 mb-6 leading-tight"
+              style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)' }}
+            >
+              Let&apos;s Build Something{' '}
+              <span className="gradient-text-static">Amazing Together</span>
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 font-body leading-relaxed mb-10 text-lg">
+              Have a project in mind? We&apos;d love to hear about it. Drop us a message and we&apos;ll get back to you within 24 hours.
+            </p>
+
+            {/* Info rows */}
+            <div className="flex flex-col gap-5 mb-10">
+              {[
+                { icon: MapPin, label: 'Location', value: 'San Francisco, CA' },
+                { icon: Mail, label: 'Email', value: 'hello@pixelforge.co' },
+                { icon: Phone, label: 'Phone', value: '+1 (555) 000-0000' },
+              ].map(({ icon: Icon, label, value }) => (
+                <div key={label} className="flex items-center gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center flex-shrink-0">
+                    <Icon size={18} className="text-brand-primary" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-heading font-semibold uppercase tracking-wider text-brand-primary mb-0.5">{label}</p>
+                    <p className="dark:text-gray-200 text-gray-700 font-body">{value}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Social icons */}
+            <div className="flex items-center gap-3">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="w-10 h-10 rounded-full border dark:border-white/20 border-gray-200 flex items-center justify-center
+                    dark:text-gray-400 text-gray-500
+                    hover:border-brand-primary hover:text-brand-primary hover:scale-110
+                    transition-all duration-200"
+                >
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Right col — form */}
+          <div className="glass-card dark:glass-card glass-card-light rounded-3xl p-8 relative overflow-hidden">
+            {/* Subtle inner glow */}
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-primary/50 to-transparent" />
+
             {success && (
-              <div className="mb-6 flex items-start gap-3 p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 text-green-700 dark:text-green-400">
+              <div className="mb-6 flex items-start gap-3 p-4 rounded-2xl
+                bg-green-500/10 border border-green-500/20 backdrop-blur-sm
+                dark:text-green-400 text-green-600">
                 <CheckCircle size={20} className="shrink-0 mt-0.5" />
-                <p className="text-sm font-medium">
+                <p className="text-sm font-medium font-body">
                   Your message has been sent! We&apos;ll get back to you soon.
                 </p>
               </div>
@@ -106,119 +152,81 @@ export default function ContactSection() {
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               {/* Name */}
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
-                >
-                  Name <span className="text-red-500">*</span>
+                <label htmlFor="name" className="block text-xs font-heading font-semibold uppercase tracking-widest text-brand-primary mb-2">
+                  Name <span className="text-brand-secondary">*</span>
                 </label>
                 <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
+                  id="name" name="name" type="text" required
+                  value={formData.name} onChange={handleChange}
                   placeholder="Your full name"
-                  className={`w-full px-4 py-3 rounded-xl border text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 outline-none transition-colors duration-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent ${
-                    errors.name
-                      ? 'border-red-400 dark:border-red-500'
-                      : 'border-gray-200 dark:border-gray-600'
-                  }`}
+                  className={`w-full px-4 py-3 rounded-xl border text-sm font-body
+                    dark:bg-white/10 bg-white/70
+                    dark:text-gray-100 text-gray-900
+                    placeholder-gray-400 dark:placeholder-gray-500
+                    outline-none transition-all duration-200
+                    focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary
+                    ${errors.name ? 'border-red-400' : 'dark:border-white/20 border-gray-200'}`}
                 />
-                {errors.name && (
-                  <p className="mt-1.5 text-xs text-red-500 dark:text-red-400">
-                    {errors.name}
-                  </p>
-                )}
+                {errors.name && <p className="mt-1.5 text-xs text-red-400">{errors.name}</p>}
               </div>
 
               {/* Email */}
               <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
-                >
-                  Email <span className="text-red-500">*</span>
+                <label htmlFor="email" className="block text-xs font-heading font-semibold uppercase tracking-widest text-brand-primary mb-2">
+                  Email <span className="text-brand-secondary">*</span>
                 </label>
                 <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
+                  id="email" name="email" type="email" required
+                  value={formData.email} onChange={handleChange}
                   placeholder="you@example.com"
-                  className={`w-full px-4 py-3 rounded-xl border text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 outline-none transition-colors duration-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent ${
-                    errors.email
-                      ? 'border-red-400 dark:border-red-500'
-                      : 'border-gray-200 dark:border-gray-600'
-                  }`}
+                  className={`w-full px-4 py-3 rounded-xl border text-sm font-body
+                    dark:bg-white/10 bg-white/70
+                    dark:text-gray-100 text-gray-900
+                    placeholder-gray-400 dark:placeholder-gray-500
+                    outline-none transition-all duration-200
+                    focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary
+                    ${errors.email ? 'border-red-400' : 'dark:border-white/20 border-gray-200'}`}
                 />
-                {errors.email && (
-                  <p className="mt-1.5 text-xs text-red-500 dark:text-red-400">
-                    {errors.email}
-                  </p>
-                )}
+                {errors.email && <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>}
               </div>
 
               {/* Message */}
               <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
-                >
-                  Message <span className="text-red-500">*</span>
+                <label htmlFor="message" className="block text-xs font-heading font-semibold uppercase tracking-widest text-brand-primary mb-2">
+                  Message <span className="text-brand-secondary">*</span>
                 </label>
                 <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleChange}
+                  id="message" name="message" required rows={5}
+                  value={formData.message} onChange={handleChange}
                   placeholder="Tell us about your project..."
-                  className={`w-full px-4 py-3 rounded-xl border text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 outline-none transition-colors duration-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none ${
-                    errors.message
-                      ? 'border-red-400 dark:border-red-500'
-                      : 'border-gray-200 dark:border-gray-600'
-                  }`}
+                  className={`w-full px-4 py-3 rounded-xl border text-sm font-body
+                    dark:bg-white/10 bg-white/70
+                    dark:text-gray-100 text-gray-900
+                    placeholder-gray-400 dark:placeholder-gray-500
+                    outline-none transition-all duration-200
+                    focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary
+                    resize-none
+                    ${errors.message ? 'border-red-400' : 'dark:border-white/20 border-gray-200'}`}
                 />
-                {errors.message && (
-                  <p className="mt-1.5 text-xs text-red-500 dark:text-red-400">
-                    {errors.message}
-                  </p>
-                )}
+                {errors.message && <p className="mt-1.5 text-xs text-red-400">{errors.message}</p>}
               </div>
 
               {/* Submit */}
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-semibold text-sm transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-not-allowed"
+                className="btn-ripple w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl
+                  bg-gradient-to-r from-brand-primary to-brand-secondary
+                  text-white font-heading font-semibold text-sm
+                  hover:opacity-90 hover:scale-[1.02]
+                  disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed
+                  transition-all duration-200 shadow-lg shadow-brand-primary/20"
               >
                 {submitting ? (
                   <>
-                    <svg
-                      className="animate-spin h-4 w-4 text-white"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                      />
+                    <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
                     Sending...
                   </>
